@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Builder Dashboard — Tanner Flake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage:       #F7F8F3;
+    --cream:      #EAEBE7;
+    --yellow:     #F2E587;
+    --charcoal:   #3B3941;
+    --teal:       #008575;
+    --teal-mid:   #009B87;
+    --lavender:   #ABB8FF;
+    --mint:       #9BE2C0;
+    --peach:      #F3D4BE;
+    --periwinkle: #5F6EBA;
+    --warm-yel:   #F9C07D;
+    --text:       #3B3941;
+    --muted:      #71736B;
+    --off-white:  #F7F8F3;
+
+    /* column accent colors */
+    --col-suggested-bg:   #F2F2F0;
+    --col-suggested-head: #A8A8A2;
+    --col-tobuild-bg:     #F7F8F3;
+    --col-tobuild-head:   #5F6EBA;
+    --col-inprog-bg:      #FDF9EC;
+    --col-inprog-head:    #C47A00;
+    --col-done-bg:        #F0FAF6;
+    --col-done-head:      #008575;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sage);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .label, .badge, .pill, .eyebrow, .col-title, .card-name, .priority-badge, .meta-row {
+    font-family: 'Manrope', system-ui, sans-serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--yellow);
+    padding: 52px 0 44px;
+  }
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  h1 em {
+    font-style: normal;
+    position: relative;
+    display: inline-block;
+  }
+  h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 2px;
+    width: 100%; height: 5px;
+    background: var(--warm-yel);
+    z-index: -1;
+    border-radius: 2px;
+  }
+  .hero-sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-sub a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,133,117,0.35);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .hero-sub a:hover { border-color: var(--teal); }
+
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.55);
+    border: 1.5px solid rgba(0,133,117,0.2);
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+  }
+  .stat-pill .sp-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-pill .sp-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* wavy divider */
+  .wave { display: block; line-height: 0; }
+  .wave svg { display: block; width: 100%; }
+
+  /* ── BOARD SHELL ── */
+  .board-wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 40px 40px 64px;
+  }
+
+  .board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .board-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .board-hint {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .board-hint .dot {
+    width: 6px; height: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  /* ── KANBAN COLUMNS ── */
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .kanban { grid-template-columns: 1fr; } }
+
+  .column {
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+  }
+
+  .col-header {
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .col-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .col-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .col-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .col-count {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    min-width: 22px;
+    text-align: center;
+  }
+
+  /* column: Suggested */
+  .col-suggested { background: var(--col-suggested-bg); }
+  .col-suggested .col-header { border-bottom: 2px solid #DDDDD8; }
+  .col-suggested .col-title  { color: var(--col-suggested-head); }
+  .col-suggested .col-dot    { background: var(--col-suggested-head); }
+  .col-suggested .col-count  { background: #E8E8E4; color: #8A8A84; }
+
+  /* column: To Build */
+  .col-tobuild { background: var(--col-tobuild-bg); border: 1.5px solid rgba(95,110,186,0.12); }
+  .col-tobuild .col-header  { border-bottom: 2px solid rgba(95,110,186,0.15); }
+  .col-tobuild .col-title   { color: var(--col-tobuild-head); }
+  .col-tobuild .col-dot     { background: var(--col-tobuild-head); }
+  .col-tobuild .col-count   { background: rgba(95,110,186,0.1); color: var(--col-tobuild-head); }
+
+  /* column: In Progress */
+  .col-inprog { background: var(--col-inprog-bg); border: 1.5px solid rgba(196,122,0,0.12); }
+  .col-inprog .col-header  { border-bottom: 2px solid rgba(196,122,0,0.15); }
+  .col-inprog .col-title   { color: var(--col-inprog-head); }
+  .col-inprog .col-dot     { background: var(--col-inprog-head); }
+  .col-inprog .col-count   { background: rgba(196,122,0,0.1); color: var(--col-inprog-head); }
+
+  /* column: Done */
+  .col-done { background: var(--col-done-bg); border: 1.5px solid rgba(0,133,117,0.12); }
+  .col-done .col-header  { border-bottom: 2px solid rgba(0,133,117,0.18); }
+  .col-done .col-title   { color: var(--col-done-head); }
+  .col-done .col-dot     { background: var(--col-done-head); }
+  .col-done .col-count   { background: rgba(0,133,117,0.1); color: var(--col-done-head); }
+
+  /* ── CARD DROP ZONE ── */
+  .card-list {
+    padding: 12px;
+    flex: 1;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+  .card-list.drag-over {
+    background: rgba(0,133,117,0.05);
+    border-radius: 6px;
+  }
+
+  /* ── KANBAN CARD ── */
+  .k-card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 16px 12px;
+    border: 1.5px solid rgba(59,57,65,0.08);
+    cursor: grab;
+    user-select: none;
+    transition: box-shadow 0.15s, transform 0.15s, opacity 0.15s;
+    position: relative;
+  }
+  .k-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+  .k-card.dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+    transform: rotate(1.5deg) scale(1.02);
+  }
+  .k-card.drag-placeholder {
+    border: 2px dashed rgba(0,133,117,0.3);
+    background: rgba(0,133,117,0.03);
+    height: 80px;
+    border-radius: 8px;
+  }
+
+  /* done state */
+  .col-done .k-card {
+    opacity: 0.75;
+  }
+  .col-done .card-name {
+    text-decoration: line-through;
+    text-decoration-color: rgba(0,133,117,0.4);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.35;
+    flex: 1;
+  }
+  .priority-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .p-high   { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+  .p-medium { background: #fef9c3; color: #92400e; border: 1px solid #fde68a; }
+  .p-low    { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .card-hours {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background: rgba(0,133,117,0.07);
+    border: 1px solid rgba(0,133,117,0.15);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .card-effort {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* drag handle grip */
+  .k-card::before {
+    content: '⠿';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 13px;
+    color: rgba(59,57,65,0.18);
+    pointer-events: none;
+  }
+
+  /* suggested column placeholder card */
+  .k-card.placeholder-card {
+    border: 1.5px dashed rgba(168,168,162,0.4);
+    background: rgba(168,168,162,0.04);
+    cursor: default;
+    text-align: center;
+    padding: 20px;
+  }
+  .k-card.placeholder-card::before { display: none; }
+  .k-card.placeholder-card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+  .placeholder-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+    opacity: 0.35;
+  }
+  .placeholder-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: var(--col-suggested-head);
+    line-height: 1.5;
+  }
+
+  /* ── RESET BUTTON ── */
+  .reset-btn {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 1.5px solid rgba(113,115,107,0.25);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--muted); color: var(--charcoal); }
+
+  /* ── FOOTER ── */
+  .footer-bar {
+    background: var(--charcoal);
+    padding: 22px 40px;
+    text-align: center;
+  }
+  .footer-bar p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: rgba(247,248,243,0.38);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">AI Builder Automation Portfolio &nbsp;·&nbsp; Sprint 1</div>
+      <h1>Tanner Flake's<br><em>Automation Dashboard</em></h1>
+      <div class="hero-sub">
+        <span>April 2026</span>
+        <span>·</span>
+        <span>Product Lead, Tiny Health</span>
+        <span>·</span>
+        <a href="ai-builder-plan.html">Full Plan →</a>
+        <span>·</span>
+        <a href="time-audit.html">Time Audit →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="sp-num">6</div>
+        <div class="sp-label">Automations identified</div>
+      </div>
+      <div class="stat-pill">
+        <div class="sp-num">~10.25h</div>
+        <div class="sp-label">hrs/week to reclaim</div>
+      </div>
+      <div class="stat-pill">
+        <div class="sp-num" id="done-count">0</div>
+        <div class="sp-label">shipped</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C240 40 480 0 720 20 C960 40 1200 0 1440 20 L1440 40 L0 40Z" fill="#F7F8F3"/>
+  </svg>
+</div>
+
+<!-- ═══ BOARD ═══ -->
+<div class="board-wrap">
+  <div class="board-header">
+    <span class="board-title">Automation Roadmap</span>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="board-hint">
+        <span class="dot"></span>
+        Drag cards between columns · saved automatically
+      </span>
+      <button class="reset-btn" onclick="resetBoard()">Reset board</button>
+    </div>
+  </div>
+
+  <div class="kanban">
+
+    <!-- ── COL 1: SUGGESTED ── -->
+    <div class="column col-suggested" id="col-suggested">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <div class="col-dot"></div>
+          <span class="col-title">Suggested</span>
+        </div>
+        <span class="col-count" id="count-suggested">0</span>
+      </div>
+      <div class="card-list" id="list-suggested" data-column="suggested"></div>
+    </div>
+
+    <!-- ── COL 2: TO BUILD ── -->
+    <div class="column col-tobuild" id="col-tobuild">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <div class="col-dot"></div>
+          <span class="col-title">To Build</span>
+        </div>
+        <span class="col-count" id="count-tobuild">0</span>
+      </div>
+      <div class="card-list" id="list-tobuild" data-column="tobuild"></div>
+    </div>
+
+    <!-- ── COL 3: IN PROGRESS ── -->
+    <div class="column col-inprog" id="col-inprog">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <div class="col-dot"></div>
+          <span class="col-title">In Progress</span>
+        </div>
+        <span class="col-count" id="count-inprog">0</span>
+      </div>
+      <div class="card-list" id="list-inprog" data-column="inprog"></div>
+    </div>
+
+    <!-- ── COL 4: DONE ── -->
+    <div class="column col-done" id="col-done">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <div class="col-dot"></div>
+          <span class="col-title">Done</span>
+        </div>
+        <span class="col-count" id="count-done">0</span>
+      </div>
+      <div class="card-list" id="list-done" data-column="done"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="wave" style="transform:scaleY(-1);margin-top:-2px;">
+  <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C360 40 720 0 1080 20 C1260 30 1380 10 1440 20 L1440 40 L0 40Z" fill="#3B3941"/>
+  </svg>
+</div>
+<div class="footer-bar">
+  <p>AI Builder Automation Dashboard · Sprint 1 · Board state saved in localStorage</p>
+</div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let CARDS = [];
+
+// ─── API ──────────────────────────────────────────────────────────────────────
+async function fetchCards() {
+  const res = await fetch('/api/roadmap');
+  if (!res.ok) throw new Error('Failed to load roadmap');
+  return res.json();
+}
+
+async function patchStatus(id, status) {
+  await fetch('/api/roadmap', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, status }),
+  });
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function priorityClass(p) {
+  if (p === 'High')   return 'p-high';
+  if (p === 'Medium') return 'p-medium';
+  return 'p-low';
+}
+
+function buildCard(card) {
+  const el = document.createElement('div');
+  el.className = 'k-card';
+  el.dataset.id = card.id;
+  el.draggable = true;
+
+  el.innerHTML = `
+    <div class="card-top">
+      <div class="card-name">${card.name}</div>
+      <span class="priority-badge ${priorityClass(card.priority)}">${card.priority || 'Low'}</span>
+    </div>
+    <div class="card-desc">${card.desc || ''}</div>
+  `;
+
+  el.addEventListener('dragstart', onDragStart);
+  el.addEventListener('dragend',   onDragEnd);
+
+  return el;
+}
+
+function buildPlaceholder() {
+  const el = document.createElement('div');
+  el.className = 'k-card placeholder-card';
+  el.innerHTML = `
+    <div class="placeholder-icon">💡</div>
+    <div class="placeholder-text">Ideas from others<br>will appear here</div>
+  `;
+  return el;
+}
+
+function render() {
+  const cols = ['suggested', 'tobuild', 'inprog', 'done'];
+  cols.forEach(col => {
+    document.getElementById('list-' + col).innerHTML = '';
+  });
+
+  CARDS.forEach(card => {
+    const list = document.getElementById('list-' + card.col);
+    if (list) list.appendChild(buildCard(card));
+  });
+
+  const suggestedList = document.getElementById('list-suggested');
+  if (suggestedList.children.length === 0) {
+    suggestedList.appendChild(buildPlaceholder());
+  }
+
+  updateCounts();
+}
+
+function updateCounts() {
+  const counts = { suggested: 0, tobuild: 0, inprog: 0, done: 0 };
+  CARDS.forEach(c => { counts[c.col] = (counts[c.col] || 0) + 1; });
+  ['suggested', 'tobuild', 'inprog', 'done'].forEach(col => {
+    document.getElementById('count-' + col).textContent = counts[col] || 0;
+  });
+  document.getElementById('done-count').textContent = counts.done || 0;
+}
+
+// ─── DRAG & DROP ──────────────────────────────────────────────────────────────
+let dragId = null;
+let placeholder = null;
+
+function onDragStart(e) {
+  dragId = e.currentTarget.dataset.id;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', dragId);
+  placeholder = document.createElement('div');
+  placeholder.className = 'k-card drag-placeholder';
+}
+
+function onDragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  if (placeholder && placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
+  placeholder = null;
+  dragId = null;
+  document.querySelectorAll('.card-list').forEach(l => l.classList.remove('drag-over'));
+}
+
+document.querySelectorAll('.card-list').forEach(list => {
+  list.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    list.classList.add('drag-over');
+    if (placeholder) {
+      const afterEl = getDragAfterElement(list, e.clientY);
+      if (!afterEl) list.appendChild(placeholder);
+      else list.insertBefore(placeholder, afterEl);
+    }
+  });
+
+  list.addEventListener('dragleave', e => {
+    if (!list.contains(e.relatedTarget)) list.classList.remove('drag-over');
+  });
+
+  list.addEventListener('drop', async e => {
+    e.preventDefault();
+    list.classList.remove('drag-over');
+    if (!dragId) return;
+
+    const targetCol = list.dataset.column;
+    const card = CARDS.find(c => c.id === dragId);
+    if (!card || card.col === targetCol) return;
+
+    card.col = targetCol;
+    render();
+    await patchStatus(dragId, targetCol);
+  });
+});
+
+function getDragAfterElement(container, y) {
+  const els = [...container.querySelectorAll('.k-card:not(.dragging):not(.drag-placeholder):not(.placeholder-card)')];
+  return els.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) return { offset, element: child };
+    return closest;
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────────
+function resetBoard() {
+  alert('Reset is disabled — board is now live-synced with Notion.');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    CARDS = await fetchCards();
+    render();
+  } catch (err) {
+    console.error('Failed to load cards from Notion:', err);
+  }
+}
+
+init();
+</script>
+</body>
+</html>

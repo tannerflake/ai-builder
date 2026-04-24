@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Builder Plan — Tanner Flake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage:      #F7F8F3;
+    --cream:     #EAEBE7;
+    --yellow:    #F2E587;
+    --charcoal:  #3B3941;
+    --teal:      #008575;
+    --teal-mid:  #009B87;
+    --lavender:  #ABB8FF;
+    --mint:      #9BE2C0;
+    --peach:     #F3D4BE;
+    --periwinkle:#5F6EBA;
+    --warm-yel:  #F9C07D;
+    --text:      #3B3941;
+    --muted:     #71736B;
+    --off-white: #F7F8F3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sage);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, h4, .label, .nav-link, .badge, .pill, .sprint-label {
+    font-family: 'Manrope', system-ui, sans-serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--yellow);
+    padding: 72px 0 56px;
+    position: relative;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    margin-bottom: 20px;
+  }
+  h1 em {
+    font-style: normal;
+    position: relative;
+    display: inline-block;
+  }
+  h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 2px;
+    width: 100%; height: 6px;
+    background: var(--warm-yel);
+    z-index: -1;
+    border-radius: 2px;
+  }
+  .hero-goal {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    background: rgba(255,255,255,0.55);
+    border: 1.5px solid rgba(0,133,117,0.2);
+    border-radius: 8px;
+    padding: 10px 18px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .hero-goal strong { color: var(--teal); }
+  .hero-meta {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .hero-meta a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(0,133,117,0.35);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .hero-meta a:hover { border-color: var(--teal); }
+
+  /* wavy divider */
+  .wave { display: block; line-height: 0; }
+  .wave svg { display: block; width: 100%; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 64px 0;
+  }
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    color: var(--charcoal);
+  }
+
+  /* ── CREAM SECTION ── */
+  .section-cream { background: var(--cream); }
+  .section-charcoal { background: var(--charcoal); }
+  .section-charcoal h2 { color: var(--off-white); }
+  .section-charcoal .section-num { color: var(--mint); }
+
+  /* ── TIME SUMMARY CARDS ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 680px) { .summary-grid { grid-template-columns: 1fr; } }
+
+  .summary-card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    border: 1.5px solid rgba(59,57,65,0.09);
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 8px 8px 0 0;
+  }
+  .summary-card.card-teal::before   { background: var(--teal); }
+  .summary-card.card-peach::before  { background: var(--warm-yel); }
+  .summary-card.card-lavender::before { background: var(--lavender); }
+
+  .summary-card .num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .summary-card.card-teal .num   { color: var(--teal); }
+  .summary-card.card-peach .num  { color: #c47a00; }
+  .summary-card.card-lavender .num { color: var(--periwinkle); }
+  .summary-card .finding {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .summary-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .audit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 28px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(0,133,117,0.35);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, gap 0.2s;
+  }
+  .audit-link:hover { border-color: var(--teal); gap: 10px; }
+
+  /* ── AUTOMATION CARDS ── */
+  .auto-card {
+    background: white;
+    border-radius: 8px;
+    border: 1.5px solid rgba(59,57,65,0.08);
+    padding: 28px 28px 22px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .auto-card:hover {
+    box-shadow: 0 4px 24px rgba(0,133,117,0.08);
+  }
+  .auto-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .rank-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+  .auto-card h3 {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+    line-height: 1.3;
+    max-width: 600px;
+  }
+  .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-family: 'Manrope', sans-serif;
+  }
+  .pill-quick    { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .pill-medium   { background: #fef9c3; color: #92400e; border: 1px solid #fde68a; }
+  .pill-big      { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+  .pill-notstarted { background: var(--cream); color: var(--muted); border: 1px solid rgba(113,115,107,0.2); }
+
+  .auto-divider {
+    height: 1px;
+    background: rgba(59,57,65,0.07);
+    margin: 18px 0;
+  }
+  .auto-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .auto-fields { grid-template-columns: 1fr; } }
+  .auto-field label {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .auto-field p {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+  .auto-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hours-chip {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    background: rgba(0,133,117,0.08);
+    border: 1px solid rgba(0,133,117,0.2);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+
+  /* impact total banner */
+  .total-banner {
+    background: var(--teal);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .total-banner .big-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .total-banner .sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+  .total-banner p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    max-width: 340px;
+    line-height: 1.55;
+  }
+
+  /* ── SPRINT / SYSTEM SECTION ── */
+  .sprint-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .sprint-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .sprint-grid { grid-template-columns: 1fr; } }
+
+  .sprint-card {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .sprint-card.current {
+    background: rgba(155,226,192,0.12);
+    border-color: rgba(155,226,192,0.35);
+  }
+  .sprint-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .sprint-card h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(247,248,243,0.55);
+    line-height: 1.4;
+  }
+  .sprint-card.current h4 {
+    color: rgba(247,248,243,0.75);
+  }
+  .sprint-card .coming {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    color: rgba(247,248,243,0.3);
+    margin-top: 10px;
+    display: block;
+  }
+  .sprint-s1-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--teal);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  .footer-bar {
+    background: var(--charcoal);
+    padding: 24px 40px;
+    text-align: center;
+  }
+  .footer-bar p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: rgba(247,248,243,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">AI Builder Automation Portfolio &nbsp;·&nbsp; Sprint 1</div>
+    <h1>Tanner Flake's<br><em>Automation Plan</em></h1>
+    <div class="hero-goal">
+      <strong>Goal:</strong> Automate my busywork — 10 fewer hours/week on docs, status updates &amp; information hunting.
+    </div>
+    <div class="hero-meta">
+      <span>April 23, 2026</span>
+      <span>·</span>
+      <span>Product Lead, Tiny Health</span>
+      <span>·</span>
+      <a href="time-audit.html">Full Time Audit &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C240 48 480 0 720 24 C960 48 1200 0 1440 24 L1440 48 L0 48Z" fill="#F7F8F3"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════════════════════ SECTION 1 — TIME SUMMARY ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>What I learned from my time audit</h2>
+    </div>
+
+    <div class="summary-grid">
+
+      <div class="summary-card card-teal">
+        <div class="num">3 hrs</div>
+        <div class="finding">Per day in meetings — only 2 focus blocks in 15 days.</div>
+        <p>Design X Product Daily Jam runs near-daily (11x in 15 days), stand-up runs daily, leaving almost no uninterrupted work time. Meeting load is structural, not incidental. Apr 22 hit 8 meetings (~5h) in a single day. Calendar confirmed: 45 total meeting hours, 69 events, zero protected focus time most days.</p>
+      </div>
+
+      <div class="summary-card card-peach">
+        <div class="num">4x</div>
+        <div class="finding">Every week I manually recruit, interview, and pay customers — entirely by hand.</div>
+        <p>YAMM mail merge to ~20 customers &rarr; Calendly booking &rarr; interview &rarr; manual email to coordinate $70 gift card with Kristine Garcia. This exact loop ran Apr 3, 15, 20, and 22 — four rounds in three weeks. Each round requires 3–4 manual touchpoints from Tanner, none of which need his judgment.</p>
+      </div>
+
+      <div class="summary-card card-lavender">
+        <div class="num">#product</div>
+        <div class="finding">I'm the routing layer for #product-general.</div>
+        <p>Tagged for demo account PDF regeneration, feature flag questions, supplement toggles, account creation how-tos. Gloria tags Tanner on every design iteration thread. Even on company AI day (Apr 23), a teammate messaged "Sorry to interrupt AI day" — confirming the interruption pattern persists even on blocked days.</p>
+      </div>
+
+    </div>
+
+    <a class="audit-link" href="time-audit.html">Full Time Audit — all data, diagnostics &amp; sources &rarr;</a>
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 24 C240 0 480 48 720 24 C960 0 1200 48 1440 24 L1440 48 L0 48Z" fill="#EAEBE7"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════════════════════ SECTION 2 — WHAT I'M BUILDING ═══════════════════════════════ -->
+<div class="section section-cream">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>What I'm building</h2>
+    </div>
+
+    <!-- Card 1 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#1 — Highest impact &nbsp;·&nbsp; Directly tied to top goal</div>
+          <h3>Meeting prep writes itself before every stakeholder meeting.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-medium">Medium lift</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>Calendar data confirms 45h of meetings over 15 days (3h/day avg), yet zero automated prep workflow. Design X Product Daily Jam ran 11 times, stand-up 8 times. Manually cycling through Linear/Jira, Google Docs (966 visits), and PostHog to construct a "shipped / in-flight / at-risk" picture each time. 7 active projects I lead — including 3 already overdue — need to be compiled manually every meeting.</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>Triggered 24h before any recurring product meeting (calendar hook). Agent pulls Linear project status across all 7 active projects I lead, flags overdue items, compares against last week, writes a formatted Google Doc draft: shipped / in-progress / at-risk / coming-soon. I review in 5 min, not 2 hours.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~2.5 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#2 — Quick win &nbsp;·&nbsp; New discovery from Gmail</div>
+          <h3>Customer interview pipeline runs without me — recruit, schedule, pay.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-quick">Quick win</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>Gmail shows a repeating 4-step loop: YAMM mail merge to ~20 customers &rarr; Calendly booking &rarr; interview &rarr; manual email to Kristine Garcia ("Hey Christina, could you send a $70 Amazon gift card?"). This ran Apr 3, 15, 20, and 22 — four rounds in three weeks. Each round requires 3–4 manual touchpoints from me, zero of which need my judgment.</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>YAMM send kicks off a flow: Calendly confirms &rarr; interview completes &rarr; gift card request automatically sent to Kristine with customer name/email pre-filled. I'm cc'd, not the initiator. The loop becomes a notification, not a recurring task. Zapier/Make + Calendly webhook, under 2 hours to build.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~2.0 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#3 — Big build &nbsp;·&nbsp; Confirmed by Slack patterns</div>
+          <h3>#product-general questions answered automatically — I only see what needs me.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-big">Big build</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>Slack data confirms: tagged for demo account PDF regeneration ("Can you regenerate PDFs in demo accounts?"), supplement toggle approvals, feature flags, account creation questions, and all design iteration threads. Even on company AI day, the interruptions didn't stop — a teammate literally apologized for "interrupting AI day" before pinging me. These questions repeat. None require product judgment.</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>A Slack bot with access to Linear, internal docs, and an FAQ database answers routine status and ops questions in #product-general without pinging me. Escalates to me only when genuine product judgment is required. Built with Slack API + Linear API + Claude API + routing logic. Biggest build, highest daily leverage.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~2.0 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#4 — Medium lift &nbsp;·&nbsp; 7 overdue/active projects I lead</div>
+          <h3>Linear status arrives in my inbox — I stop checking Jira 25 times a day.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-medium">Medium lift</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>Jira is my #4 most-visited domain (379 visits, ~25 checks/day) and Linear adds 41 more. I lead 7 active/planned projects: Tiny AI chatbot (target May 5), CON First Look v2 (overdue — target was Apr 21), PDF Action Plan (May 12), CON Tiny+ Upsell (May 12), CON Category Summaries (June 16), PRAC Hold Results (overdue since March), PDF Quick Fixes (overdue since March).</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>Daily digest at 9am (Mon–Fri): which of my 7 active projects changed status since yesterday, anything newly blocked, anything overdue. Delivered to Slack DM. Built with Linear MCP (already connected) + Claude + scheduled-tasks MCP (already connected). I stop reactive Jira-checking and respond to the digest instead.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~1.5 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#5 — Quick win &nbsp;·&nbsp; 556 calendar checks automated</div>
+          <h3>Calendar morning digest replaces 37 reactive calendar checks per day.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-quick">Quick win</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>Google Calendar is my #3 most-visited domain — 556 visits over 15 days, ~37 checks/day. Coming up Apr 24: 2 customer interviews, Function Health x Tiny kickoff, and a task force for reducing reliance on 1:1 calls. Calendly is already active (note in inbox: "25 easily scheduled meetings, 175 emails avoided") — but the calendar-checking loop itself is still entirely manual.</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>An 8am morning digest via Slack: today's meetings with context, prep items for big meetings flagged, tomorrow's agenda preview. Google Calendar MCP already connected. Calendly handles inbound booking; digest handles daily orientation. One planned calendar check replaces 37 reactive ones.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~1.5 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="auto-card">
+      <div class="auto-card-top">
+        <div>
+          <div class="rank-label">#6 — Quick win &nbsp;·&nbsp; PostHog MCP already connected</div>
+          <h3>PostHog metrics delivered weekly — I stop hunting analytics 7 times a day.</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-quick">Quick win</span>
+          <span class="pill pill-notstarted">Not started</span>
+        </div>
+      </div>
+      <div class="auto-divider"></div>
+      <div class="auto-fields">
+        <div class="auto-field">
+          <label>What's happening today</label>
+          <p>107 visits to PostHog (Tiny Health project, app ID 381048, starter plan — 50k event quota) over 15 days, ~7 check-ins per day. Each is a context switch triggered by curiosity or a Slack question. PostHog MCP is already connected with Tanner's role as Product Manager in the "product" org team. The infrastructure for automation is already in place.</p>
+        </div>
+        <div class="auto-field">
+          <label>What the automated version looks like</label>
+          <p>Weekly PostHog digest (Friday 4pm): key product metrics queried via PostHog MCP and delivered to Slack DM. No manual log-in required. Can be built in a single session using the PostHog MCP connector already connected. I review metrics once per week at a planned time — not ad hoc 7 times daily.</p>
+        </div>
+      </div>
+      <div class="auto-footer">
+        <span class="hours-chip">&#8987; ~0.75 hrs/week reclaimed</span>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total-banner">
+      <div>
+        <div class="big-num">~10.25 hrs</div>
+        <div class="sub">estimated per week reclaimed across all 6 automations</div>
+        <div class="sub" style="margin-top:4px;opacity:0.6;">2.5 + 2.0 + 2.0 + 1.5 + 1.5 + 0.75 = 10.25</div>
+      </div>
+      <p>This hits the 10hr/week target. Start with #2 (interview pipeline — quickest ROI, zero judgment calls) and #5 (calendar digest — immediate daily quality-of-life). Then #1 (meeting prep) which unlocks the core goal and the Linear/Calendar/Claude stack.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 24 C360 48 720 0 1080 24 C1260 36 1380 12 1440 24 L1440 48 L0 48Z" fill="#3B3941"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════════════════════ SECTION 3 — MY SYSTEM ═══════════════════════════════ -->
+<div class="section section-charcoal">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>My system</h2>
+    </div>
+
+    <div class="sprint-grid">
+
+      <!-- S1 — current -->
+      <div class="sprint-card current">
+        <div class="sprint-s1-badge">Current</div>
+        <span class="sprint-label">S1</span>
+        <h4>Time Audit &amp; Automation Plan</h4>
+        <span class="coming" style="color: rgba(155,226,192,0.6);">In progress</span>
+      </div>
+
+      <!-- S2 -->
+      <div class="sprint-card">
+        <span class="sprint-label">S2</span>
+        <h4>Deployed website + data collection tool</h4>
+        <span class="coming">Coming in Sprint 2</span>
+      </div>
+
+      <!-- S3 -->
+      <div class="sprint-card">
+        <span class="sprint-label">S3</span>
+        <h4>Automated n8n or Claude Routines workflow</h4>
+        <span class="coming">Coming in Sprint 3</span>
+      </div>
+
+      <!-- S4 -->
+      <div class="sprint-card">
+        <span class="sprint-label">S4</span>
+        <h4>Knowledge wiki context system</h4>
+        <span class="coming">Coming in Sprint 4</span>
+      </div>
+
+      <!-- S5 -->
+      <div class="sprint-card">
+        <span class="sprint-label">S5</span>
+        <h4>Custom agentic workflow</h4>
+        <span class="coming">Coming in Sprint 5</span>
+      </div>
+
+    </div>
+
+    <div style="margin-top:28px; padding:20px 24px; background:rgba(255,255,255,0.04); border-radius:8px; border:1.5px solid rgba(255,255,255,0.08);">
+      <p style="font-family:'Manrope',sans-serif; font-size:13px; color:rgba(247,248,243,0.45); line-height:1.6;">
+        <strong style="color:rgba(247,248,243,0.65);">S6 — Eval System</strong> &nbsp;·&nbsp; Tested and documented &nbsp;·&nbsp; Coming in Sprint 6
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="wave" style="background:#3B3941;">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 24 C360 0 720 48 1080 24 C1260 12 1380 36 1440 0 L1440 48 L0 48Z" fill="#3B3941"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div class="footer-bar">
+  <p>AI Builder Automation Portfolio — April 23, 2026 &nbsp;|&nbsp; Built in L2</p>
+</div>
+
+</body>
+</html>
